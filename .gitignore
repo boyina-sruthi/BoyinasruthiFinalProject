@@ -1,0 +1,24 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.dbmdl
+*.jfm
+
+# Build results
+bin/
+obj/
+[Bb]uild/
+[Bb]uilds/
+
+# Angular / Node
+node_modules/
+dist/
+.env
+
+# Logs
+*.log
+logs/
+
+# Other
+*.vsidx

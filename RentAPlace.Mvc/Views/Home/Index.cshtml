@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    var userName = TempData["SuccessMessage"] ?? "Guest";
+    var role = Context.Session.GetString("Role") ?? "Visitor";
+}
+
+<div class="container mt-5 text-center">
+    <h1 class="display-4">Welcome to RentAPlace</h1>
+    <p class="lead">Find your perfect stay or manage your properties with ease.</p>
+
+    @if (role == "User")
+    {
+        <p class="mt-3">Hello, <strong>@userName</strong>  You are logged in as <b>User</b>.</p>
+        <a asp-controller="Properties" asp-action="Index" class="btn btn-primary btn-lg mt-3">Browse Properties</a>
+    }
+    else if (role == "Owner")
+    {
+        <p class="mt-3">Hello, <strong>@userName</strong>  You are logged in as <b>Owner</b>.</p>
+        <a asp-controller="Properties" asp-action="MyListings" class="btn btn-success btn-lg mt-3">Manage My Listings</a>
+    }
+    else
+    {
+        <p class="mt-3">You are not logged in. Please register or login to continue.</p>
+        <a asp-controller="Users" asp-action="Login" class="btn btn-outline-primary btn-lg mt-2">Login</a>
+        <a asp-controller="Users" asp-action="Register" class="btn btn-outline-success btn-lg mt-2">Register</a>
+    }
+</div>

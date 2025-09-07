@@ -1,0 +1,35 @@
+<div class="reservations-container">
+  <h2>My Reservations</h2>
+  <div *ngIf="reservations.length === 0">No reservations found.</div>
+  <div class="reservation-list">
+    <div *ngFor="let reservation of reservations" class="reservation-card">
+      <div class="reservation-image">
+        <img *ngIf="reservation.propertyImages && reservation.propertyImages.length > 0"
+             [src]="getImageUrl(reservation.propertyImages[0].filePath)"
+             alt="Property Image"
+             class="property-image">
+        <div *ngIf="!reservation.propertyImages || reservation.propertyImages.length === 0" class="no-image">
+          No Image
+        </div>
+      </div>
+      <div class="reservation-details">
+        <h3>{{ reservation.propertyTitle }}</h3>
+        <p><strong>From:</strong> {{ reservation.startDate | date }}</p>
+        <p><strong>To:</strong> {{ reservation.endDate | date }}</p>
+        <p><strong>Status:</strong> {{ reservation.status }}</p>
+        <p><strong>User:</strong> {{ reservation.userName }}</p>
+        <div class="reservation-actions">
+          <button class="view-details-btn" (click)="viewReservationDetails(reservation.id)">View Details</button>
+          <div *ngIf="userRole === 'Owner'">
+            <button *ngIf="reservation.status !== 'Confirmed'" (click)="confirmReservation(reservation.id)">Confirm</button>
+            <button *ngIf="reservation.status !== 'On Hold'" (click)="setOnHold(reservation.id)">Set On Hold</button>
+            <button (click)="cancelReservation(reservation.id)">Cancel</button>
+          </div>
+          <div *ngIf="userRole === 'User'">
+            <button *ngIf="reservation.status !== 'Cancelled'" (click)="cancelReservation(reservation.id)">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

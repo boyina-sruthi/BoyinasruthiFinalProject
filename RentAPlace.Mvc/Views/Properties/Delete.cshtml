@@ -1,0 +1,39 @@
+@model RentAPlace.Mvc.Dtos.Properties.PropertyDto
+
+@{
+    ViewData["Title"] = "Delete Property";
+}
+
+<div class="container mt-4">
+    <h2>Delete Property</h2>
+    <p>Are you sure you want to delete this property?</p>
+
+    @if (Model.PropertyImages != null && Model.PropertyImages.Any())
+    {
+        <div class="mb-3">
+            <img src="@Model.PropertyImages.FirstOrDefault(img => img.IsPrimary)?.FilePath" 
+                 alt="@Model.Title" 
+                 style="height:200px; object-fit:cover;" />
+        </div>
+    }
+
+    <dl class="row">
+        <dt class="col-sm-3">Title</dt>
+        <dd class="col-sm-9">@Model.Title</dd>
+
+        <dt class="col-sm-3">Location</dt>
+        <dd class="col-sm-9">@Model.Location</dd>
+
+        <dt class="col-sm-3">Price Per Night</dt>
+        <dd class="col-sm-9">@Model.PricePerNight.ToString("C")</dd>
+
+        <dt class="col-sm-3">Owner</dt>
+        <dd class="col-sm-9">@Model.OwnerName</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

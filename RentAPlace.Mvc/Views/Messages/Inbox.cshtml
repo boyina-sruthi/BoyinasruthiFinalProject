@@ -1,0 +1,40 @@
+@model IEnumerable<RentAPlace.Mvc.Models.Message>
+
+@{
+    ViewData["Title"] = "Inbox";
+}
+
+<h2>Inbox</h2>
+
+@if (!Model.Any())
+{
+    <p>No messages received yet.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>From</th>
+                <th>Content</th>
+                <th>Reservation</th>
+                <th>Sent At</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var msg in Model)
+        {
+            <tr>
+                <td>@msg.Sender?.Name</td>
+                <td>@msg.Content</td>
+                <td>@(msg.ReservationId.HasValue ? $"Reservation #{msg.ReservationId}" : "-")</td>
+                <td>@msg.SentAt.ToLocalTime()</td>
+                <td>
+                    <a asp-action="Reply" asp-route-id="@msg.Id" class="btn btn-sm btn-primary">Reply</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

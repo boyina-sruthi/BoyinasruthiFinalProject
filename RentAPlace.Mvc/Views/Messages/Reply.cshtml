@@ -1,0 +1,19 @@
+@model RentAPlace.Mvc.Models.Message
+
+@{
+    ViewData["Title"] = "Reply to Message";
+}
+
+<h2>Reply</h2>
+
+<form asp-action="Reply" method="post">
+    <input type="hidden" asp-for="ReceiverId" />
+    <input type="hidden" asp-for="ReservationId" />
+
+    <div class="form-group">
+        <label>Message</label>
+        <textarea asp-for="Content" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-2">Send Reply</button>
+</form>

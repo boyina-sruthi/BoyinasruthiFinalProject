@@ -1,0 +1,14 @@
+<nav>
+  <div class="nav-links">
+    <a routerLink="/">Home</a>
+    <a routerLink="/properties">Properties</a>
+    <a routerLink="/reservations" *ngIf="isLoggedIn && userRole === 'User'">My Reservations</a>
+    <a routerLink="/reservations" *ngIf="isLoggedIn && userRole === 'Owner'">Manage Reservations</a>
+    <a routerLink="/messages" *ngIf="isLoggedIn">Messages</a>
+  </div>
+  <div class="nav-auth">
+    <a routerLink="/login" *ngIf="!isLoggedIn">Login</a>
+    <a routerLink="/register" *ngIf="!isLoggedIn">Register</a>
+    <button (click)="logout()" *ngIf="isLoggedIn">Logout</button>
+  </div>
+</nav>

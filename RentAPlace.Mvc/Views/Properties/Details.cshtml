@@ -1,0 +1,70 @@
+@model RentAPlace.Mvc.Dtos.Properties.PropertyDto
+
+@{
+    ViewData["Title"] = "Property Details";
+}
+
+<h2>@Model.Title</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <h4>Property Information</h4>
+        <p><strong>Type:</strong> @Model.PropertyType</p>
+        <p><strong>Location:</strong> @Model.Location</p>
+        <p><strong>Price/Night:</strong> @Model.PricePerNight.ToString("C")</p>
+        <p><strong>Description:</strong> @Model.Description</p>
+        <p><strong>Owner:</strong> @Model.OwnerName</p>
+    </div>
+
+    <div class="col-md-6">
+        <h4>Images</h4>
+        @if (Model.PropertyImages != null && Model.PropertyImages.Any())
+        {
+            <div class="row">
+                @foreach (var img in Model.PropertyImages)
+                {
+                    <div class="col-md-6 mb-2">
+                        <img src="@img.FilePath" class="img-fluid rounded shadow" alt="Property Image" />
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p>No images available</p>
+        }
+    </div>
+</div>
+
+<hr />
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <h4>Reserve This Property</h4>
+        <form asp-controller="Reservations" asp-action="Create" method="post">
+            <input type="hidden" name="propertyId" value="@Model.Id" />
+
+            <div class="mb-3">
+                <label for="startDate" class="form-label">Start Date</label>
+                <input type="date" id="startDate" name="startDate" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label for="endDate" class="form-label">End Date</label>
+                <input type="date" id="endDate" name="endDate" class="form-control" required />
+            </div>
+
+            <button type="submit" class="btn btn-success">Reserve Now</button>
+        </form>
+    </div>
+
+    <div class="col-md-6">
+        <h4>Contact Owner</h4>
+        <p><strong>Owner:</strong> @Model.OwnerName</p>
+        <a asp-controller="Messages" asp-action="Send" asp-route-toUserId="@Model.OwnerId" class="btn btn-primary">
+            <i class="bi bi-envelope"></i> Send Message
+        </a>
+    </div>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary mt-3">Back to List</a>

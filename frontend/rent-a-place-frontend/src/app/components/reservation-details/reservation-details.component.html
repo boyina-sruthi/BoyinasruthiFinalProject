@@ -1,0 +1,40 @@
+<div class="reservation-details-container">
+  <div *ngIf="loading" class="loading">Loading reservation details...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+  <div *ngIf="!loading && !error && reservation" class="reservation-card">
+    <h2>Reservation Details</h2>
+
+    <!-- Property Images -->
+    <div class="property-images-section">
+      <h3>Property Images</h3>
+      <div class="images-gallery" *ngIf="reservation.propertyImages && reservation.propertyImages.length > 0">
+        <div class="image-item" *ngFor="let image of reservation.propertyImages">
+          <img [src]="getImageUrl(image.filePath)" [alt]="reservation.propertyTitle" class="property-image">
+          <div *ngIf="image.isPrimary" class="primary-badge">Primary</div>
+        </div>
+      </div>
+      <div *ngIf="!reservation.propertyImages || reservation.propertyImages.length === 0" class="no-images">
+        No images available for this property.
+      </div>
+    </div>
+
+    <div class="detail-item">
+      <strong>Property:</strong> {{ reservation.propertyTitle }}
+    </div>
+    <div class="detail-item">
+      <strong>Status:</strong> <span class="status {{ reservation.status.toLowerCase() }}">{{ reservation.status }}</span>
+    </div>
+    <div class="detail-item">
+      <strong>Start Date:</strong> {{ reservation.startDate | date }}
+    </div>
+    <div class="detail-item">
+      <strong>End Date:</strong> {{ reservation.endDate | date }}
+    </div>
+    <div class="detail-item">
+      <strong>Reserved by:</strong> {{ reservation.userName }}
+    </div>
+    <div *ngIf="reservation.status !== 'Cancelled'" class="actions">
+      <button (click)="cancelReservation()" class="cancel-btn">Cancel Reservation</button>
+    </div>
+  </div>
+</div>

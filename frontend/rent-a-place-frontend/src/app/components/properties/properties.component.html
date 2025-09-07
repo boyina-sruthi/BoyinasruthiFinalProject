@@ -1,0 +1,63 @@
+<div class="properties-container">
+  <h2>Available Properties</h2>
+  <div class="properties-header" *ngIf="userRole === 'Owner'">
+    <button (click)="createProperty()">Create New Property</button>
+  </div>
+
+  <div *ngIf="showCreateForm" class="create-form">
+    <h3>Create New Property</h3>
+    <form [formGroup]="createForm" (ngSubmit)="submitCreateProperty()">
+      <label>Title:</label>
+      <input formControlName="title" type="text" />
+      <label>Description:</label>
+      <textarea formControlName="description"></textarea>
+      <label>Price Per Night:</label>
+      <input formControlName="pricePerNight" type="number" />
+      <label>Location:</label>
+      <input formControlName="location" type="text" />
+      <label>Property Type:</label>
+      <input formControlName="propertyType" type="text" />
+      <label>Upload Images:</label>
+      <input type="file" (change)="onCreateFileSelected($event)" multiple />
+      <button type="submit" [disabled]="createForm.invalid">Create Property</button>
+      <button type="button" (click)="cancelCreate()">Cancel</button>
+    </form>
+  </div>
+
+  <div class="properties-grid">
+    <div *ngFor="let property of properties" class="property-card">
+      <img [src]="getImageUrl(property)" alt="Property Image" class="property-image">
+      <div class="property-details">
+        <h3>{{ property.title }}</h3>
+        <p>{{ property.description }}</p>
+        <p><strong>Location:</strong> {{ property.location }}</p>
+        <p><strong>Type:</strong> {{ property.propertyType }}</p>
+        <p><strong>Price:</strong> ${{ property.pricePerNight }}/night</p>
+        <p><strong>Owner:</strong> {{ property.ownerName }}</p>
+        <button (click)="viewDetails(property)">View Details</button>
+        <button *ngIf="isOwner(property)" (click)="editProperty(property)">Edit</button>
+        <button *ngIf="isOwner(property)" (click)="deleteProperty(property)">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="showUpdateForm" class="update-form">
+    <h3>Update Property</h3>
+    <form [formGroup]="updateForm" (ngSubmit)="updateProperty()">
+      <label>Title:</label>
+      <input formControlName="title" type="text" />
+      <label>Description:</label>
+      <textarea formControlName="description"></textarea>
+      <label>Price Per Night:</label>
+      <input formControlName="pricePerNight" type="number" />
+      <label>Location:</label>
+      <input formControlName="location" type="text" />
+      <label>Property Type:</label>
+      <input formControlName="propertyType" type="text" />
+      <label>Upload New Images:</label>
+      <input type="file" (change)="onFileSelected($event)" multiple />
+      <button type="submit" [disabled]="updateForm.invalid">Update</button>
+      <button type="button" (click)="cancelUpdate()">Cancel</button>
+    </form>
+  </div>
+</div>

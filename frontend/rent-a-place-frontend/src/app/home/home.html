@@ -1,0 +1,35 @@
+<!-- Hero Section -->
+<div class="home-hero">
+  <div class="overlay">
+    <h1>Find your next stay</h1>
+    <p>Book unique homes and experiences around the world.</p>
+
+    <!-- Search Box -->
+    <div class="search-box">
+      <input type="text" placeholder="Where are you going?" />
+      <input type="date" />
+      <input type="date" />
+      <button routerLink="/properties">Search</button>
+    </div>
+  </div>
+</div>
+
+<!-- Explore Section -->
+<div class="explore-section">
+  <h2>Explore nearby</h2>
+  <div class="card-grid">
+    <div
+      class="explore-card"
+      *ngFor="let place of [
+        { name: 'Beach', fileName: 'beach-house.jpg' },
+        { name: 'Mountain', fileName: 'mountain-cabin.jpg' },
+        { name: 'City', fileName: 'city-apartment.jpg' },
+        { name: 'Forest', fileName: 'forest-retreat.jpg' }
+      ]"
+    >
+      <img [src]="'/assets/Images/' + place.fileName" alt="{{ place.name }}" />
+      <h3>{{ place.name }}</h3>
+    </div>
+  </div>
+</div>
+

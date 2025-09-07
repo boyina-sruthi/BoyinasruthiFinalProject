@@ -1,0 +1,111 @@
+@model Tuple<IEnumerable<RentAPlace.Mvc.Models.Message>, IEnumerable<RentAPlace.Mvc.Models.Message>>
+@{
+    ViewData["Title"] = "Messages";
+    var inboxMessages = Model.Item1;
+    var sentMessages = Model.Item2;
+}
+
+<h2>Messages</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<ul class="nav nav-tabs" id="messagesTab" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="inbox-tab" data-bs-toggle="tab" data-bs-target="#inbox" type="button" role="tab">
+            Inbox (@inboxMessages.Count())
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="sent-tab" data-bs-toggle="tab" data-bs-target="#sent" type="button" role="tab">
+            Sent (@sentMessages.Count())
+        </button>
+    </li>
+</ul>
+
+<div class="tab-content mt-3" id="messagesTabContent">
+    <!-- Inbox Tab -->
+    <div class="tab-pane fade show active" id="inbox" role="tabpanel">
+        @if (!inboxMessages.Any())
+        {
+            <div class="alert alert-info">No messages in your Inbox.</div>
+        }
+        else
+        {
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>From</th>
+                        <th>Message</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var msg in inboxMessages)
+                    {
+                        <tr>
+                            <td>@msg.Sender?.Name</td>
+                            <td>@msg.Content</td>
+                            <td>@msg.SentAt.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td>
+                                <a class="btn btn-sm btn-primary" asp-action="Reply" asp-route-id="@msg.Id">Reply</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+
+    <!-- Sent Tab -->
+    <div class="tab-pane fade" id="sent" role="tabpanel">
+        @if (!sentMessages.Any())
+        {
+            <div class="alert alert-info">No sent messages.</div>
+        }
+        else
+        {
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>To</th>
+                        <th>Message</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var msg in sentMessages)
+                    {
+                        <tr>
+                            <td>@msg.Receiver?.Name</td>
+                            <td>@msg.Content</td>
+                            <td>@msg.SentAt.ToString("yyyy-MM-dd HH:mm")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var activeTab = '@ViewBag.ActiveTab';
+            if (activeTab) {
+                var triggerEl = document.querySelector('#messagesTab button[data-bs-target="#' + activeTab + '"]');
+                if (triggerEl) {
+                    var tab = new bootstrap.Tab(triggerEl);
+                    tab.show();
+                }
+            }
+        });
+    </script>
+}

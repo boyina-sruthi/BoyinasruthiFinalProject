@@ -1,0 +1,68 @@
+<div class="messages-container">
+  <div class="messages-header">
+    <h2>Messages</h2>
+    <button (click)="toggleSendForm()" class="btn-send">
+      {{ showSendForm ? 'Cancel' : 'Send New Message' }}
+    </button>
+  </div>
+
+  <!-- Send New Message Form -->
+  <div *ngIf="showSendForm" class="message-form">
+    <h3>Send New Message</h3>
+    <form (ngSubmit)="sendMessage()">
+      <div class="form-group">
+        <label for="receiverId">Receiver ID:</label>
+        <input type="number" id="receiverId" [(ngModel)]="newMessage.receiverId" name="receiverId" required>
+      </div>
+      <div class="form-group">
+        <label for="content">Message:</label>
+        <textarea id="content" [(ngModel)]="newMessage.content" name="content" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Send Message</button>
+    </form>
+  </div>
+
+  <h2>Inbox</h2>
+  <div *ngIf="inbox.length === 0">No messages in inbox.</div>
+  <ul class="message-list">
+    <li *ngFor="let message of inbox" class="message-item">
+      <div class="message-header">
+        <strong>From:</strong> {{ message.senderName }}<br>
+        <strong>Sent At:</strong> {{ message.sentAt | date:'short' }}
+      </div>
+      <div class="message-content">
+        <strong>Content:</strong> {{ message.content }}
+      </div>
+      <div class="message-actions">
+        <button (click)="toggleReplyForm(message.id)" class="btn-reply">
+          {{ showReplyForm[message.id] ? 'Cancel Reply' : 'Reply' }}
+        </button>
+      </div>
+
+      <!-- Reply Form -->
+      <div *ngIf="showReplyForm[message.id]" class="reply-form">
+        <form (ngSubmit)="replyToMessage(message.id)">
+          <div class="form-group">
+            <label for="reply-{{message.id}}">Your Reply:</label>
+            <textarea id="reply-{{message.id}}" [(ngModel)]="replyContent[message.id]" name="replyContent" rows="3" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Send Reply</button>
+        </form>
+      </div>
+    </li>
+  </ul>
+
+  <h2>Sent Messages</h2>
+  <div *ngIf="sent.length === 0">No sent messages.</div>
+  <ul class="message-list">
+    <li *ngFor="let message of sent" class="message-item">
+      <div class="message-header">
+        <strong>To:</strong> {{ message.receiverName }}<br>
+        <strong>Sent At:</strong> {{ message.sentAt | date:'short' }}
+      </div>
+      <div class="message-content">
+        <strong>Content:</strong> {{ message.content }}
+      </div>
+    </li>
+  </ul>
+</div>

@@ -1,0 +1,56 @@
+@model IEnumerable<RentAPlace.Mvc.Dtos.Properties.PropertyDto>
+
+@{
+    ViewData["Title"] = "All Properties";
+    var userId = Context.Session.GetInt32("UserId");
+    var role = Context.Session.GetString("Role");
+}
+
+<h2>All Properties</h2>
+
+@if (role == "Owner")
+{
+    <a asp-controller="Properties" asp-action="Create" class="btn btn-primary mb-3">Add Property</a>
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Price Per Night</th>
+            <th>Location</th>
+            <th>Property Type</th>
+            <th>Owner</th>
+            <th>Images</th>
+            @if (role == "Owner") { <th>Actions</th> }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var property in Model)
+        {
+            <tr>
+                <td>@property.Title</td>
+                <td>@property.Description</td>
+                <td>@property.PricePerNight.ToString("C")</td>
+                <td>@property.Location</td>
+                <td>@property.PropertyType</td>
+                <td>@property.OwnerName</td>
+                <td>
+                    @foreach (var img in property.PropertyImages)
+                    {
+                        <img src="@img.FilePath" alt="img" width="60" height="60" style="margin-right:5px;" />
+                    }
+                </td>
+
+                @if (role == "Owner" && property.OwnerId == userId)
+                {
+                    <td>
+                        <a asp-controller="Properties" asp-action="Edit" asp-route-id="@property.Id" class="btn btn-sm btn-warning">Edit</a>
+                        <a asp-controller="Properties" asp-action="Delete" asp-route-id="@property.Id" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>
